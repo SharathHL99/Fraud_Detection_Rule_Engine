@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Fraud Detection Rule Engine",
+    "description": "API collection for the Fraud Detection Rule Engine service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "transactionId", "value": "88213" }
+  ],
+  "item": [
+    {
+      "name": "Submit Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/transactions", "host": ["{{baseUrl}}"], "path": ["transactions"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transactionRef\": \"TXN-100293\",\n  \"customerId\": 1024,\n  \"amount\": 4599.00,\n  \"currency\": \"USD\",\n  \"merchantId\": \"MER-77\",\n  \"country\": \"US\",\n  \"city\": \"New York\",\n  \"transactionType\": \"PURCHASE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Transaction Result",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transactions/{{transactionId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["transactions", "{{transactionId}}"]
+        }
+      }
+    },
+    {
+      "name": "List Fraud Rules",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/fraud-rules?active=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["fraud-rules"],
+          "query": [{ "key": "active", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "Create Fraud Rule",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/fraud-rules", "host": ["{{baseUrl}}"], "path": ["fraud-rules"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ruleName\": \"Frequent Transactions\",\n  \"ruleType\": \"FREQUENT_TXN\",\n  \"description\": \"Flags more than 5 transactions in 10 minutes\",\n  \"thresholdValue\": 5,\n  \"severity\": \"MEDIUM\",\n  \"isActive\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Fraud Rule",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/fraud-rules/1", "host": ["{{baseUrl}}"], "path": ["fraud-rules", "1"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ruleName\": \"High Value Transaction\",\n  \"ruleType\": \"HIGH_VALUE\",\n  \"thresholdValue\": 5000.00,\n  \"severity\": \"HIGH\",\n  \"isActive\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Fraud Results for Transaction",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/transactions/{{transactionId}}/fraud-results",
+          "host": ["{{baseUrl}}"],
+          "path": ["transactions", "{{transactionId}}", "fraud-results"]
+        }
+      }
+    }
+  ]
+}
